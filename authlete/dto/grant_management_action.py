@@ -20,6 +20,8 @@ from enum import Enum, auto
 
 class GrantManagementAction(Enum):
     OK             = auto()
+    NO_CONTENT     = auto()
+    NOT_FOUND      = auto()
     NO_CLIENT      = auto()
     UNAUTHORIZED   = auto()
     FORBIDDEN      = auto()
