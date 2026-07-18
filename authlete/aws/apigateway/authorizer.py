@@ -191,7 +191,7 @@ class Authorizer:
 
 
     def __on_introspection_error(self, event, context, request, exception):
-        if self.verbose is None:
+        if self.verbose:
             self.log('[on_introspection_error]')
             self.log('request =')
             self.plog(request)
@@ -602,7 +602,7 @@ class Authorizer:
         # The value of the 'subject' property contained in a response from
         # Authlete's introspection API is the subject of the user who is
         # associated with the access token.
-        policy = self.__generate_policy(response.subject, 'Deny', event['methodArn'], ctx)
+        policy = self.__generate_policy(response.subject if response else None, 'Deny', event['methodArn'], ctx)
 
         # Notify subclasses that the access to the resource is denied.
         self.__on_deny(event, context, request, response, exception, policy)
